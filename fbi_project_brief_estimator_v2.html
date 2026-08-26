@@ -1,0 +1,983 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Fitout Bureau Interiors — Project Brief / Concept</title>
+<style>
+:root{
+  --paper:#e9e8e1;
+  --paper-2:#f1f0ea;
+  --ink:#171914;
+  --ink-soft:#54584f;
+  --line:rgba(23,25,20,.16);
+  --line-strong:rgba(23,25,20,.42);
+  --accent:#f25022;
+  --accent-ink:#fff8ef;
+  --max:1480px;
+  --pad:clamp(20px,3.2vw,54px);
+  --display:"Helvetica Neue","Neue Haas Grotesk Text Pro","Arial Narrow",Arial,sans-serif;
+  --body:"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--paper);scroll-behavior:smooth}
+body{
+  margin:0;
+  min-width:320px;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--body);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+button,input,select,textarea{font:inherit}
+button{color:inherit}
+::selection{background:var(--accent);color:var(--accent-ink)}
+
+.page{
+  min-height:100dvh;
+  position:relative;
+  isolation:isolate;
+  background:
+    linear-gradient(90deg, transparent calc(50% - .5px), rgba(23,25,20,.04) 50%, transparent calc(50% + .5px)),
+    var(--paper);
+}
+.page::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-2;
+  opacity:.4;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 31px, rgba(23,25,20,.035) 31px 32px),
+    repeating-linear-gradient(90deg, transparent 0 31px, rgba(23,25,20,.035) 31px 32px);
+  mask-image:linear-gradient(to bottom,rgba(0,0,0,.5),transparent 78%);
+}
+.page::after{
+  content:"";
+  position:fixed;
+  width:min(42vw,680px);
+  aspect-ratio:1;
+  border:1px solid rgba(23,25,20,.12);
+  border-radius:50%;
+  right:-18vw;
+  bottom:-24vw;
+  pointer-events:none;
+  z-index:-1;
+}
+
+.top{
+  min-height:72px;
+  display:grid;
+  grid-template-columns:minmax(210px,1fr) minmax(380px,1.65fr) minmax(180px,.7fr);
+  gap:28px;
+  align-items:center;
+  padding:0 var(--pad);
+  border-bottom:1px solid var(--line);
+  max-width:var(--max);
+  margin:auto;
+}
+.brand{
+  display:flex;
+  align-items:baseline;
+  gap:12px;
+  min-width:0;
+}
+.brand-mark{
+  font:900 25px/1 var(--display);
+  letter-spacing:-.06em;
+  text-transform:uppercase;
+}
+.brand-name{
+  font-size:11px;
+  letter-spacing:.11em;
+  text-transform:uppercase;
+  white-space:nowrap;
+  color:var(--ink-soft);
+}
+.progress-track{
+  height:1px;
+  background:var(--line);
+  position:relative;
+}
+.progress-track > i{
+  position:absolute;
+  inset:-1px auto auto 0;
+  width:16.666%;
+  height:3px;
+  background:var(--accent);
+  transition:width .42s cubic-bezier(.22,1,.36,1);
+}
+.progress-track > b{
+  position:absolute;
+  top:50%;
+  left:16.666%;
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  background:var(--accent);
+  transform:translate(-50%,-50%);
+  transition:left .42s cubic-bezier(.22,1,.36,1);
+  box-shadow:0 0 0 5px var(--paper);
+}
+.step-meta{
+  display:flex;
+  justify-content:flex-end;
+  gap:14px;
+  align-items:center;
+  white-space:nowrap;
+}
+.step-meta strong{
+  font:800 12px/1 var(--display);
+  letter-spacing:.06em;
+}
+.step-meta span{
+  font-size:11px;
+  color:var(--ink-soft);
+  text-transform:uppercase;
+  letter-spacing:.09em;
+}
+
+.workspace{
+  min-height:calc(100dvh - 72px);
+  max-width:var(--max);
+  margin:auto;
+  display:grid;
+  grid-template-columns:minmax(220px,1fr) minmax(0,2.35fr);
+  gap:clamp(34px,5vw,90px);
+  padding:clamp(34px,5.5vh,70px) var(--pad) 28px;
+}
+.context{
+  display:flex;
+  flex-direction:column;
+  min-height:calc(100dvh - 134px);
+  position:relative;
+}
+.context-title{
+  margin:0;
+  font:700 clamp(13px,1vw,15px)/1.25 var(--display);
+  letter-spacing:-.02em;
+  max-width:18ch;
+}
+.context-title span{color:var(--accent)}
+.context-ruler{
+  margin-top:38px;
+  width:100%;
+  max-width:190px;
+  height:132px;
+  position:relative;
+  border-left:1px solid var(--line-strong);
+}
+.context-ruler::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:repeating-linear-gradient(
+    to bottom,
+    var(--line-strong) 0 1px,
+    transparent 1px 16px
+  );
+  mask-image:linear-gradient(90deg,#000 0 24px,transparent 24px);
+}
+.ruler-label{
+  position:absolute;
+  left:34px;
+  top:-4px;
+  font:700 10px/1 var(--body);
+  color:var(--ink-soft);
+  letter-spacing:.08em;
+}
+.ruler-index{
+  position:absolute;
+  left:34px;
+  bottom:1px;
+  font:700 10px/1 var(--body);
+  color:var(--ink-soft);
+  letter-spacing:.08em;
+}
+.context-copy{
+  margin:auto 0 26px;
+  max-width:230px;
+  color:var(--ink-soft);
+  font-size:13px;
+  line-height:1.55;
+}
+.context-copy strong{color:var(--ink);font-weight:700}
+.context-proof{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  padding-top:17px;
+  border-top:1px solid var(--line);
+  font-size:10px;
+  line-height:1.25;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--ink-soft);
+}
+.context-proof b{
+  color:var(--ink);
+  font-size:12px;
+  letter-spacing:0;
+}
+
+.main{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+}
+.stage{
+  flex:1;
+  position:relative;
+}
+.step{
+  min-height:560px;
+  display:flex;
+  flex-direction:column;
+  animation:enter .48s cubic-bezier(.22,1,.36,1) both;
+}
+.step[hidden]{display:none}
+@keyframes enter{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:none}
+}
+.index{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:18px;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  color:var(--ink-soft);
+}
+.index::before{
+  content:"";
+  width:28px;
+  height:2px;
+  background:var(--accent);
+}
+h1,h2{
+  font-family:var(--display);
+  letter-spacing:-.055em;
+  margin:0;
+  text-wrap:balance;
+}
+h1{
+  max-width:10.5ch;
+  font-size:clamp(50px,6.6vw,104px);
+  line-height:.88;
+  font-weight:700;
+}
+h2{
+  max-width:11ch;
+  font-size:clamp(44px,5.4vw,82px);
+  line-height:.9;
+  font-weight:700;
+}
+.intro{
+  max-width:52ch;
+  margin:22px 0 34px;
+  font-size:clamp(15px,1.3vw,18px);
+  line-height:1.48;
+  color:var(--ink-soft);
+}
+
+.option-list{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  column-gap:clamp(24px,4vw,70px);
+  row-gap:0;
+  margin-top:6px;
+}
+.option{
+  appearance:none;
+  border:0;
+  border-top:1px solid var(--line);
+  background:transparent;
+  text-align:left;
+  padding:18px 0 20px;
+  cursor:pointer;
+  position:relative;
+  display:grid;
+  grid-template-columns:42px 1fr 18px;
+  gap:10px;
+  align-items:start;
+  transition:color .2s ease;
+}
+.option::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:100%;
+  bottom:-1px;
+  height:2px;
+  background:var(--accent);
+  transition:right .32s cubic-bezier(.22,1,.36,1);
+}
+.option:hover::after,.option.active::after{right:0}
+.option-code{
+  font:700 11px/1.1 var(--body);
+  color:var(--ink-soft);
+  padding-top:5px;
+}
+.option strong{
+  display:block;
+  font:600 clamp(18px,1.8vw,26px)/1.05 var(--display);
+  letter-spacing:-.03em;
+}
+.option small{
+  display:block;
+  margin-top:7px;
+  color:var(--ink-soft);
+  font-size:12px;
+  line-height:1.35;
+  max-width:28ch;
+}
+.option-dot{
+  width:10px;
+  height:10px;
+  border:1px solid var(--line-strong);
+  border-radius:50%;
+  margin-top:4px;
+  transition:.2s ease;
+}
+.option.active .option-dot{
+  background:var(--accent);
+  border-color:var(--accent);
+  box-shadow:0 0 0 4px rgba(242,80,34,.12);
+}
+.option.active strong{color:var(--accent)}
+
+.fields{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:22px 34px;
+  margin-top:6px;
+  max-width:920px;
+}
+.field{min-width:0}
+.field.full{grid-column:1/-1}
+label{
+  display:block;
+  margin-bottom:8px;
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  font-weight:700;
+  color:var(--ink-soft);
+}
+input,select,textarea{
+  width:100%;
+  border:0;
+  border-bottom:1px solid var(--line-strong);
+  border-radius:0;
+  background:transparent;
+  padding:12px 0 13px;
+  outline:none;
+  color:var(--ink);
+  font-size:clamp(17px,1.45vw,21px);
+  line-height:1.25;
+  transition:border-color .2s ease,background .2s ease;
+}
+input::placeholder,textarea::placeholder{color:#7d8177;opacity:1}
+input:focus,select:focus,textarea:focus{border-bottom-color:var(--accent)}
+textarea{min-height:84px;resize:vertical}
+select{cursor:pointer}
+.helper{
+  display:block;
+  margin-top:7px;
+  font-size:11px;
+  line-height:1.4;
+  color:var(--ink-soft);
+}
+.drop{
+  grid-column:1/-1;
+  margin-top:3px;
+  min-height:92px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  padding:17px 0;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.drop-copy strong{
+  display:block;
+  font:600 16px/1.2 var(--display);
+}
+.drop-copy span{
+  display:block;
+  margin-top:5px;
+  color:var(--ink-soft);
+  font-size:12px;
+}
+.text-action{
+  border:0;
+  background:transparent;
+  padding:6px 0 5px;
+  font-weight:700;
+  font-size:12px;
+  cursor:pointer;
+  border-bottom:2px solid var(--ink);
+}
+.text-action:hover{color:var(--accent);border-color:var(--accent)}
+
+.footer-actions{
+  min-height:86px;
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:22px;
+  padding-top:26px;
+}
+.back{
+  appearance:none;
+  border:0;
+  background:transparent;
+  padding:12px 0;
+  font-weight:700;
+  font-size:13px;
+  cursor:pointer;
+  color:var(--ink-soft);
+}
+.back:not(:disabled):hover{color:var(--ink)}
+.back:disabled{opacity:.25;cursor:default}
+.next{
+  appearance:none;
+  border:0;
+  background:var(--ink);
+  color:var(--paper-2);
+  min-width:154px;
+  min-height:52px;
+  padding:0 22px;
+  cursor:pointer;
+  font-weight:800;
+  font-size:13px;
+  letter-spacing:.01em;
+  transition:transform .14s ease,background .2s ease,color .2s ease;
+}
+.next:hover{background:var(--accent);color:var(--accent-ink)}
+.next:active{transform:translateY(1px) scale(.99)}
+
+.summary-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.3fr) minmax(220px,.7fr);
+  gap:clamp(34px,5vw,80px);
+  margin-top:9px;
+  max-width:960px;
+}
+.summary-list{
+  margin:0;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  column-gap:36px;
+}
+.summary-list > div{
+  border-top:1px solid var(--line);
+  padding:13px 0 15px;
+}
+.summary-list dt{
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.09em;
+  color:var(--ink-soft);
+  margin:0 0 5px;
+}
+.summary-list dd{
+  margin:0;
+  font:600 16px/1.25 var(--display);
+}
+.signal{
+  border-top:3px solid var(--accent);
+  padding-top:15px;
+}
+.signal-label{
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  color:var(--ink-soft);
+}
+.signal h3{
+  margin:14px 0 8px;
+  max-width:9ch;
+  font:700 clamp(30px,3.5vw,48px)/.95 var(--display);
+  letter-spacing:-.045em;
+}
+.signal p{
+  margin:0;
+  color:var(--ink-soft);
+  font-size:12px;
+  line-height:1.5;
+}
+.whatsapp{
+  margin-top:24px;
+  display:inline-flex;
+  min-height:48px;
+  align-items:center;
+  justify-content:center;
+  background:var(--accent);
+  color:var(--accent-ink);
+  text-decoration:none;
+  padding:0 18px;
+  font-weight:800;
+  font-size:12px;
+}
+.disclaimer{
+  position:fixed;
+  right:14px;
+  bottom:12px;
+  z-index:20;
+  font-size:9px;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:rgba(23,25,20,.55);
+  background:rgba(233,232,225,.88);
+  padding:5px 7px;
+  backdrop-filter:blur(8px);
+}
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:28px;
+  transform:translate(-50%,18px);
+  z-index:30;
+  background:var(--ink);
+  color:var(--paper-2);
+  padding:12px 16px;
+  font-size:12px;
+  opacity:0;
+  pointer-events:none;
+  transition:.25s ease;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:900px){
+  .top{
+    grid-template-columns:1fr auto;
+    gap:18px;
+    min-height:66px;
+  }
+  .progress-track{grid-row:2;grid-column:1/-1;margin-bottom:12px}
+  .brand-name{display:none}
+  .workspace{
+    grid-template-columns:1fr;
+    padding-top:26px;
+    gap:22px;
+  }
+  .context{
+    min-height:auto;
+    display:grid;
+    grid-template-columns:1fr auto;
+    align-items:end;
+    gap:18px;
+  }
+  .context-ruler,.context-copy{display:none}
+  .context-proof{
+    border:0;
+    padding:0;
+    justify-content:flex-end;
+  }
+  .step{min-height:0}
+  .option-list{grid-template-columns:1fr}
+  h1,h2{max-width:12ch}
+  .footer-actions{padding-bottom:54px}
+}
+@media(max-width:620px){
+  .page::before{opacity:.22}
+  .top{padding-left:18px;padding-right:18px}
+  .workspace{padding-left:18px;padding-right:18px}
+  .context-proof span:nth-child(n+3){display:none}
+  .fields,.summary-layout,.summary-list{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+  .option{grid-template-columns:34px 1fr 16px;padding:15px 0 17px}
+  h1{font-size:clamp(46px,14vw,64px)}
+  h2{font-size:clamp(42px,12vw,58px)}
+  .intro{margin:17px 0 24px}
+  .drop{align-items:flex-start;flex-direction:column;gap:12px}
+  .footer-actions{align-items:center}
+  .next{min-width:142px}
+  .disclaimer{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <div class="brand" aria-label="Fitout Bureau Interiors">
+      <div class="brand-mark">FBI</div>
+      <div class="brand-name">Fitout Bureau Interiors</div>
+    </div>
+
+    <div class="progress-track" aria-hidden="true">
+      <i id="progressBar"></i>
+      <b id="progressDot"></b>
+    </div>
+
+    <div class="step-meta" aria-live="polite">
+      <strong id="stepCounter">01 / 06</strong>
+      <span id="stepName">Project</span>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="context">
+      <div>
+        <p class="context-title">Project intake<br><span>before the first call.</span></p>
+        <div class="context-ruler" aria-hidden="true">
+          <span class="ruler-label">000</span>
+          <span class="ruler-index">120</span>
+        </div>
+      </div>
+
+      <p class="context-copy">
+        A concise brief for the sales and estimating team. <strong>No instant quote is invented here.</strong> Production pricing should use FBI's own cost model.
+      </p>
+
+      <div class="context-proof" aria-label="Company proof points">
+        <span><b>10+</b><br>years</span>
+        <span><b>1000+</b><br>projects</span>
+        <span>Design</span>
+        <span>Fit-out</span>
+        <span>MEP</span>
+        <span>Approvals</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="stage">
+
+        <section class="step" data-step="1">
+          <div class="index">Project type</div>
+          <h1>What are we building?</h1>
+          <p class="intro">Start with the space. The next questions turn a general enquiry into a usable project brief.</p>
+
+          <div class="option-list" data-key="type">
+            <button class="option" type="button" data-value="Office">
+              <span class="option-code">01</span><span><strong>Office</strong><small>HQ, workspace, corporate or co-working</small></span><i class="option-dot"></i>
+            </button>
+            <button class="option" type="button" data-value="Retail">
+              <span class="option-code">02</span><span><strong>Retail</strong><small>Store, showroom or customer-facing space</small></span><i class="option-dot"></i>
+            </button>
+            <button class="option" type="button" data-value="Hospitality / F&B">
+              <span class="option-code">03</span><span><strong>Hospitality / F&amp;B</strong><small>Restaurant, café, hotel or guest space</small></span><i class="option-dot"></i>
+            </button>
+            <button class="option" type="button" data-value="Villa / Residential">
+              <span class="option-code">04</span><span><strong>Villa / Residential</strong><small>Villa, apartment or residential upgrade</small></span><i class="option-dot"></i>
+            </button>
+            <button class="option" type="button" data-value="Joinery / Furniture">
+              <span class="option-code">05</span><span><strong>Joinery / Furniture</strong><small>Bespoke production or custom furniture</small></span><i class="option-dot"></i>
+            </button>
+            <button class="option" type="button" data-value="Other">
+              <span class="option-code">06</span><span><strong>Other</strong><small>Specialised or mixed-scope project</small></span><i class="option-dot"></i>
+            </button>
+          </div>
+        </section>
+
+        <section class="step" data-step="2" hidden>
+          <div class="index">Site facts</div>
+          <h2>Give us the geometry.</h2>
+          <p class="intro">Area, location and current condition make the first conversation materially more useful.</p>
+
+          <div class="fields">
+            <div class="field">
+              <label for="area">Approx. area, sq ft</label>
+              <input id="area" inputmode="numeric" type="number" min="50" placeholder="4,500">
+              <span class="helper">An estimate is enough.</span>
+            </div>
+            <div class="field">
+              <label for="location">Location / community</label>
+              <input id="location" autocomplete="address-level2" placeholder="Business Bay">
+              <span class="helper">Dubai, Sharjah or elsewhere in the UAE.</span>
+            </div>
+            <div class="field full">
+              <label for="condition">Current condition</label>
+              <select id="condition">
+                <option value="">Choose one</option>
+                <option>Shell & core</option>
+                <option>Existing fitted space</option>
+                <option>Occupied / live environment</option>
+                <option>New build / under construction</option>
+                <option>Not sure</option>
+              </select>
+            </div>
+            <div class="drop">
+              <div class="drop-copy">
+                <strong>Floorplan or site photos</strong>
+                <span>Production version can accept PDF, plan files and images.</span>
+              </div>
+              <button class="text-action" id="uploadDemo" type="button">Add files</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="step" data-step="3" hidden>
+          <div class="index">Scope</div>
+          <h2>How far should we take it?</h2>
+          <p class="intro">This separates design-only enquiries from execution and full design-and-build opportunities.</p>
+
+          <div class="option-list" data-key="scope">
+            <button class="option" type="button" data-value="Full design & build">
+              <span class="option-code">01</span><span><strong>Full design &amp; build</strong><small>Concept through final handover</small></span><i class="option-dot"></i>
+            </button>
+            <button class="option" type="button" data-value="Fit-out execution">
+              <span class="option-code">02</span><span><strong>Fit-out execution</strong><small>Design exists, execution is required</small></span><i class="option-dot"></i>
+            </button>
+            <button class="option" type="button" data-value="Interior design">
+              <span class="option-code">03</span><span><strong>Interior design</strong><small>Concept, drawings and specification</small></span><i class="option-dot"></i>
+            </button>
+            <button class="option" type="button" data-value="Renovation / upgrade">
+              <span class="option-code">04</span><span><strong>Renovation / upgrade</strong><small>Existing space, partial or full intervention</small></span><i class="option-dot"></i>
+            </button>
+            <button class="option" type="button" data-value="MEP / approvals">
+              <span class="option-code">05</span><span><strong>MEP / approvals</strong><small>Technical package or authority pathway</small></span><i class="option-dot"></i>
+            </button>
+            <button class="option" type="button" data-value="Not sure yet">
+              <span class="option-code">06</span><span><strong>Not sure yet</strong><small>Define the right route with the team</small></span><i class="option-dot"></i>
+            </button>
+          </div>
+        </section>
+
+        <section class="step" data-step="4" hidden>
+          <div class="index">Commercial fit</div>
+          <h2>Budget and timing.</h2>
+          <p class="intro">Enough information to route the enquiry. Not a commitment and not a fabricated quotation.</p>
+
+          <div class="fields">
+            <div class="field">
+              <label for="budget">Target investment</label>
+              <select id="budget">
+                <option value="">Choose a range</option>
+                <option>Under AED 150k</option>
+                <option>AED 150k–300k</option>
+                <option>AED 300k–750k</option>
+                <option>AED 750k–1.5m</option>
+                <option>AED 1.5m–3m</option>
+                <option>AED 3m+</option>
+                <option>Need guidance</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="timeline">Target start</label>
+              <select id="timeline">
+                <option value="">Choose timing</option>
+                <option>ASAP / within 30 days</option>
+                <option>1–3 months</option>
+                <option>3–6 months</option>
+                <option>6+ months</option>
+                <option>Exploring options</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="approvals">Approvals status</label>
+              <select id="approvals">
+                <option value="">Choose one</option>
+                <option>Approvals / NOC already in place</option>
+                <option>Need contractor to handle approvals</option>
+                <option>In progress</option>
+                <option>Not sure what is required</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="notes">Anything that changes the brief?</label>
+              <textarea id="notes" placeholder="Opening deadline, landlord requirements, phased works, special MEP…"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <section class="step" data-step="5" hidden>
+          <div class="index">Contact</div>
+          <h2>Where should the brief go?</h2>
+          <p class="intro">Contact details come last, after the project has enough context to be useful.</p>
+
+          <div class="fields">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" autocomplete="name" placeholder="Your name">
+            </div>
+            <div class="field">
+              <label for="company">Company / brand</label>
+              <input id="company" autocomplete="organization" placeholder="Company name">
+            </div>
+            <div class="field">
+              <label for="phone">Phone / WhatsApp</label>
+              <input id="phone" autocomplete="tel" placeholder="+971">
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" autocomplete="email" type="email" placeholder="name@company.com">
+            </div>
+          </div>
+        </section>
+
+        <section class="step" data-step="6" hidden>
+          <div class="index">Sales handover</div>
+          <h2>A brief worth calling back.</h2>
+          <p class="intro">The sales team gets project context, not another anonymous contact-form submission.</p>
+
+          <div class="summary-layout">
+            <dl class="summary-list" id="summaryList"></dl>
+            <aside class="signal">
+              <div class="signal-label">Routing signal</div>
+              <h3 id="signalTitle">Qualified enquiry</h3>
+              <p id="signalCopy">Production scoring should use FBI's real minimum project size, capacity and sales rules.</p>
+              <a class="whatsapp" id="waLink" target="_blank" rel="noopener">Send brief</a>
+            </aside>
+          </div>
+        </section>
+
+      </div>
+
+      <div class="footer-actions">
+        <button class="back" id="backBtn" type="button" disabled>← Back</button>
+        <button class="next" id="nextBtn" type="button">Continue</button>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="disclaimer">Independent concept demo · not an official FBI tool</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const total = 6;
+  const names = ["Project","Site","Scope","Fit","Contact","Brief"];
+  let step = 1;
+  const data = {type:"",scope:""};
+
+  const $ = (id) => document.getElementById(id);
+  const steps = [...document.querySelectorAll(".step")];
+
+  document.querySelectorAll(".option-list").forEach(group => {
+    group.querySelectorAll(".option").forEach(btn => {
+      btn.addEventListener("click", () => {
+        group.querySelectorAll(".option").forEach(el => el.classList.remove("active"));
+        btn.classList.add("active");
+        data[group.dataset.key] = btn.dataset.value;
+      });
+    });
+  });
+
+  function toast(message){
+    const el = $("toast");
+    el.textContent = message;
+    el.classList.add("show");
+    clearTimeout(toast.t);
+    toast.t = setTimeout(() => el.classList.remove("show"), 2200);
+  }
+
+  $("uploadDemo").addEventListener("click", () => {
+    toast("Demo only. File upload is connected in production.");
+  });
+
+  function capture(){
+    data.area = $("area").value.trim();
+    data.location = $("location").value.trim();
+    data.condition = $("condition").value;
+    data.budget = $("budget").value;
+    data.timeline = $("timeline").value;
+    data.approvals = $("approvals").value;
+    data.notes = $("notes").value.trim();
+    data.name = $("name").value.trim();
+    data.company = $("company").value.trim();
+    data.phone = $("phone").value.trim();
+    data.email = $("email").value.trim();
+  }
+
+  function valid(){
+    capture();
+    if(step === 1 && !data.type){ toast("Choose a project type."); return false; }
+    if(step === 2 && (!data.area || !data.condition)){ toast("Add area and current condition."); return false; }
+    if(step === 3 && !data.scope){ toast("Choose the project scope."); return false; }
+    if(step === 4 && (!data.budget || !data.timeline)){ toast("Choose budget and target timing."); return false; }
+    if(step === 5 && (!data.name || (!data.phone && !data.email))){ toast("Add your name and one contact method."); return false; }
+    return true;
+  }
+
+  function render(){
+    steps.forEach(el => el.hidden = Number(el.dataset.step) !== step);
+    $("stepCounter").textContent = `${String(step).padStart(2,"0")} / 06`;
+    $("stepName").textContent = names[step-1];
+    const pct = (step / total) * 100;
+    $("progressBar").style.width = `${pct}%`;
+    $("progressDot").style.left = `${pct}%`;
+    $("backBtn").disabled = step === 1;
+    $("nextBtn").textContent = step === total ? "Start again" : "Continue";
+    if(step === total) buildSummary();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  function buildSummary(){
+    capture();
+    const items = [
+      ["Project", data.type || "—"],
+      ["Scope", data.scope || "—"],
+      ["Area", data.area ? `${Number(data.area).toLocaleString()} sq ft` : "—"],
+      ["Location", data.location || "—"],
+      ["Condition", data.condition || "—"],
+      ["Budget", data.budget || "—"],
+      ["Timing", data.timeline || "—"],
+      ["Approvals", data.approvals || "—"]
+    ];
+    $("summaryList").innerHTML = items.map(([k,v]) =>
+      `<div><dt>${k}</dt><dd>${v}</dd></div>`
+    ).join("");
+
+    let score = 0;
+    if(data.budget && !data.budget.includes("Under") && !data.budget.includes("Need")) score++;
+    if(data.timeline && (data.timeline.includes("30") || data.timeline.includes("1–3"))) score++;
+    if(["Full design & build","Fit-out execution"].includes(data.scope)) score++;
+    if(Number(data.area) >= 2000) score++;
+
+    if(score >= 3){
+      $("signalTitle").textContent = "Priority site survey";
+    } else if(score >= 2){
+      $("signalTitle").textContent = "Sales consultation";
+    } else {
+      $("signalTitle").textContent = "Planning conversation";
+    }
+
+    const message = [
+      "Project brief — Fitout Bureau Interiors",
+      `Project: ${data.type}`,
+      `Scope: ${data.scope}`,
+      `Area: ${data.area} sq ft`,
+      `Location: ${data.location || "Not provided"}`,
+      `Condition: ${data.condition}`,
+      `Budget: ${data.budget}`,
+      `Timing: ${data.timeline}`,
+      `Approvals: ${data.approvals || "Not provided"}`,
+      `Client: ${data.name}${data.company ? " / " + data.company : ""}`,
+      data.notes ? `Notes: ${data.notes}` : ""
+    ].filter(Boolean).join("\n");
+
+    $("waLink").href = "https://wa.me/971554393355?text=" + encodeURIComponent(message);
+  }
+
+  $("nextBtn").addEventListener("click", () => {
+    if(step === total){
+      step = 1;
+      render();
+      return;
+    }
+    if(!valid()) return;
+    step++;
+    render();
+  });
+
+  $("backBtn").addEventListener("click", () => {
+    if(step > 1){ step--; render(); }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
